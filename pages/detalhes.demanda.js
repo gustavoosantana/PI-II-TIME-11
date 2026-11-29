@@ -103,17 +103,18 @@ function mostrar(dados) {
     // andamento: ela precisa passar por Em revisao antes.
     botoes_status.innerHTML = ""
 
-    // Sem permissao (permissoes.ts no servidor), some o botao Editar e
-    // os botoes de status, e a tela explica o motivo
-    document.getElementById("link_editar").style.display = dados.podeAlterar ? "" : "none"
-    if (!dados.podeAlterar) {
-        secao_acoes.style.display = dados.proximos.length === 0 ? "none" : "block"
+    // O botao Editar so aparece para quem pode editar (Administrador e
+    // Lider do projeto). Os botoes de status sao so os que o perfil do
+    // usuario pode usar (permissoes.ts no servidor).
+    document.getElementById("link_editar").style.display = dados.podeEditar ? "" : "none"
+    if (dados.proximos.length === 0) {
+        // Sem botao: se houver um motivo, a tela explica; senao a secao some
+        secao_acoes.style.display = dados.motivo ? "block" : "none"
         status_atual.textContent = "Status atual: " + demanda.status + ". " + (dados.motivo || "")
         return mostrarComentariosEHistorico(demanda)
     }
 
-    // Demanda ja encerrada nao muda mais de status, entao a secao some
-    secao_acoes.style.display = dados.proximos.length === 0 ? "none" : "block"
+    secao_acoes.style.display = "block"
 
     dados.proximos.forEach((status) => {
         const botao = document.createElement("button")

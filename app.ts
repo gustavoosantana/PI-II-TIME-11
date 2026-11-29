@@ -1,5 +1,5 @@
 import express, {Request, Response} from 'express'
-import loginRotas from './login'
+import loginRotas, { exigirLogin } from './login'
 import { rotas } from './cadastro.rotas'
 // Rotas da tela de Detalhes da Demanda - Gabriel Lopes Londe Rodrigues
 import { rotas as rotasDetalhes } from './detalhes.demanda.rotas'
@@ -32,7 +32,7 @@ app.use((req: Request, res: Response, next) => {
 
     res.on("finish", () => {
         const hora = new Date().toLocaleTimeString("pt-BR")
-        const usuario = corpo.id_usuario ?? req.query.usuario ?? corpo.email ?? "-"
+        const usuario = req.usuario?.nome ?? corpo.email ?? "-"
         let linha = `[${hora}] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - inicio} ms) usuario=${usuario}`
         if (req.method !== "GET") {
             if (corpo.titulo) linha += ` titulo="${corpo.titulo}"`
@@ -50,15 +50,19 @@ app.use((req: Request, res: Response, next) => {
 // Liga as rotas da tela de Detalhes da Demanda
 // app.use(rotasDetalhes)
 
+app.get("/", (req: Request, res: Response) => {
+    res.redirect("/login.html")
+})
+
+// Login, logout, /me e /usuarios
 app.use(loginRotas)
+
+// Daqui para baixo, toda rota exige login (item 2.1 do escopo)
+app.use(exigirLogin)
 app.use(rotas)
 app.use(rotasListagem)
 app.use(rotasDetalhes)
 app.use(rotasDashboard)
-
-app.get("/", (req: Request, res: Response) => {
-    res.redirect("/login.html")
-})
 
 // app.listen(3000, () => {
 //     console.log("Servidor aberto!")

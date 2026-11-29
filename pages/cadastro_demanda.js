@@ -1,3 +1,4 @@
+//AUTOR: Eduardo Martins Colmati
 // Vazio = o mesmo servidor que entregou a pagina (funciona local e no Render)
 const API_BASE_URL = "";
 

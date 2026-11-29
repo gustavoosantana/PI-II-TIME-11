@@ -2,7 +2,7 @@
 
 BEGIN
     FOR t IN (SELECT table_name FROM user_tables
-              WHERE table_name IN ('HISTORICO', 'COMENTARIOS', 'DEMANDAS', 'PROJETOS', 'USUARIOS')) LOOP
+              WHERE table_name IN ('HISTORICO', 'COMENTARIOS', 'DEMANDAS', 'PROJETO_USUARIOS', 'PROJETOS', 'USUARIOS')) LOOP
         EXECUTE IMMEDIATE 'DROP TABLE ' || t.table_name || ' CASCADE CONSTRAINTS';
     END LOOP;
 END;
@@ -56,6 +56,14 @@ CREATE TABLE historico (
     data_registro DATE NOT NULL
 );
 
+-- Usuarios vinculados a cada projeto (itens 2.1.2 e 2.1.3 do escopo).
+-- O Lider de Projeto tambem e vinculado ao projeto que lidera (projetos.id_responsavel).
+CREATE TABLE projeto_usuarios (
+    id_projeto NUMBER NOT NULL REFERENCES projetos (id),
+    id_usuario NUMBER NOT NULL REFERENCES usuarios (id),
+    PRIMARY KEY (id_projeto, id_usuario)
+);
+
 INSERT INTO usuarios (nome, email, senha, perfil) VALUES ('Gustavo de Oliveira de Santana', 'gustavo@time11.com', 'gustavo123', 'Administrador');
 INSERT INTO usuarios (nome, email, senha, perfil) VALUES ('Gabriel Lopes Londe Rodrigues',  'gabriel@time11.com', 'gabriel123', 'Líder de Projeto');
 INSERT INTO usuarios (nome, email, senha, perfil) VALUES ('José Gabriel Bedani',            'jose@time11.com',    'jose123',    'Líder de Projeto');
@@ -66,6 +74,12 @@ INSERT INTO projetos (nome, descricao, data_inicio, data_fim, situacao, id_respo
 VALUES ('Sistema de Demandas', 'Projeto Integrador II', DATE '2026-08-01', DATE '2026-12-10', 'Ativo', 2);
 INSERT INTO projetos (nome, descricao, data_inicio, data_fim, situacao, id_responsavel)
 VALUES ('Portal do Aluno', 'Consulta de notas e frequência', DATE '2026-09-01', NULL, 'Ativo', 3);
+
+-- Membros da Equipe vinculados aos projetos
+INSERT INTO projeto_usuarios (id_projeto, id_usuario) VALUES (1, 4);
+INSERT INTO projeto_usuarios (id_projeto, id_usuario) VALUES (1, 5);
+INSERT INTO projeto_usuarios (id_projeto, id_usuario) VALUES (2, 4);
+INSERT INTO projeto_usuarios (id_projeto, id_usuario) VALUES (2, 5);
 
 INSERT INTO demandas (titulo, descricao, tipo, prioridade, status, id_projeto, id_responsavel, prazo_finalizacao, data_criacao, data_atualizacao)
 VALUES ('Erro ao salvar demanda', 'Dá erro 500 ao salvar sem descrição', 'Defeito', 'Crítica', 'Aberta', 1, 4, CAST(SYSTIMESTAMP AT TIME ZONE 'America/Sao_Paulo' AS DATE) + 2, CAST(SYSTIMESTAMP AT TIME ZONE 'America/Sao_Paulo' AS DATE), CAST(SYSTIMESTAMP AT TIME ZONE 'America/Sao_Paulo' AS DATE));

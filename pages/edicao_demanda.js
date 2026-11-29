@@ -1,3 +1,4 @@
+//AUTOR: Eduardo Martins Colmati
 // Vazio = o mesmo servidor que entregou a pagina (funciona local e no Render)
 const API_BASE_URL = "";
 const erro_nome = document.getElementById("erro_nome");
@@ -5,12 +6,12 @@ const erro_desc = document.querySelector("#erro_desc");
 const erro_assoc = document.querySelector("#erro_assoc");
 const erro_tipos = document.querySelector("#erro_tipos")
 const erro_prio = document.querySelector("#erro_prio")
-const erro_status = document.querySelector("#erro_status")
 const erro_prazo = document.querySelector("#erro_prazo")
 const erro_data = document.querySelector("#erro_prazo")
 const campo_nome = document.querySelector(".campo_nome");
 const campo_desc = document.querySelector(".campo_desc")
 const campo_assoc = document.querySelector(".campo_assoc")
+const campo_resp = document.querySelector(".campo_resp")
 const campo_data = document.querySelector(".data")
 const botao = document.querySelector(".botao");
 
@@ -23,7 +24,7 @@ function mostrarErro(json) {
     alert(json.mensagem || json.erro || "Ocorreu um erro ao processar a solicitação.");
 }
 
-// Preenche a lista de projetos com o que existe no banco
+// Preenche a lista de projetos com os projetos que o usuario pode ver
 async function preencherProjetos() {
     const resposta = await fetch(`${API_BASE_URL}/projetos`);
     const projetos = await resposta.json();
@@ -34,6 +35,18 @@ async function preencherProjetos() {
     projetos.forEach((p) => campo_assoc.add(new Option(p.nome, p.id)));
 }
 
+// Preenche a lista de responsaveis (Administrador ve todos os usuarios;
+// Lider ve os usuarios dos projetos aos quais esta vinculado)
+async function preencherResponsaveis() {
+    const resposta = await fetch(`${API_BASE_URL}/usuarios`);
+    const usuarios = await resposta.json();
+    if (!resposta.ok) {
+        mostrarErro(usuarios);
+        return;
+    }
+    usuarios.forEach((u) => campo_resp.add(new Option(u.nome + " (" + u.perfil + ")", u.id)));
+}
+
 async function atualizarDemanda() {
     const id = new URLSearchParams(window.location.search).get("id");
 
@@ -42,16 +55,16 @@ async function atualizarDemanda() {
 
         const campo_tipo = document.querySelector('input[name="Tipo"]:checked');
         const campo_prioridade = document.querySelector('input[name="Prioridade"]:checked');
-        const campo_status_selecionado = document.querySelector('input[name="Status"]:checked');
+        // O status nao e enviado: ele muda pelos botoes da tela de Detalhes.
+        // Quem esta logado o servidor sabe pela sessao do login.
         const demanda = {
             titulo: campo_nome.value.trim(),
             descricao: campo_desc.value.trim(),
             tipo: campo_tipo.value,
             prioridade: campo_prioridade.value,
-            status: campo_status_selecionado.value,
             id_projeto,
-            data_finalizacao: campo_data.value || null,
-            id_usuario: usuarioLogado?.id // o servidor confere a permissao do perfil
+            id_responsavel: campo_resp.value ? Number(campo_resp.value) : null,
+            data_finalizacao: campo_data.value || null
         };
 
         const resposta = await fetch(`${API_BASE_URL}/demandas/${id}`, {
@@ -87,8 +100,6 @@ botao.addEventListener("click", async (e) => {
         mostrarErroCampo(erro_tipos);
     } else if (!document.querySelector('input[name="Prioridade"]:checked')) {
         mostrarErroCampo(erro_prio);
-    } else if (!document.querySelector('input[name="Status"]:checked')) {
-        mostrarErroCampo(erro_status);
     } else {
         await atualizarDemanda();
     }
@@ -103,20 +114,22 @@ async function carregarDemanda() {
     }
 
     try {
-        await preencherProjetos();
-        const resposta = await fetch(`${API_BASE_URL}/api/demanda/${id}?usuario=${usuarioLogado?.id}`);
+        const resposta = await fetch(`${API_BASE_URL}/api/demanda/${id}`);
         const dados = await resposta.json();
         if (!resposta.ok) {
             mostrarErro(dados);
             return;
         }
 
-        // Sem permissao para alterar esta demanda: avisa e volta aos detalhes
-        if (!dados.podeAlterar) {
-            mostrarErro({ mensagem: dados.motivo });
+        // Sem permissao para editar esta demanda: avisa e volta aos detalhes
+        if (!dados.podeEditar) {
+            mostrarErro({ mensagem: "Somente o Administrador ou o Lider do projeto pode editar esta demanda." });
             window.location.href = "detalhes.demanda.html?id=" + id;
             return;
         }
+
+        await preencherProjetos();
+        await preencherResponsaveis();
 
         const demanda = dados.demanda;
         campo_nome.value = demanda.titulo;
@@ -124,6 +137,7 @@ async function carregarDemanda() {
         // Seleciona na lista o projeto atual da demanda (a API devolve o nome)
         const opcao = [...campo_assoc.options].find((o) => o.text === demanda.projeto);
         if (opcao) campo_assoc.value = opcao.value;
+        campo_resp.value = demanda.id_responsavel ? String(demanda.id_responsavel) : "";
         campo_data.value = demanda.prazo || "";
 
         // Marca a opcao de cada grupo que tem o mesmo valor da demanda
@@ -134,7 +148,6 @@ async function carregarDemanda() {
         };
         marcar("Tipo", demanda.tipo);
         marcar("Prioridade", demanda.prioridade);
-        marcar("Status", demanda.status);
     } catch (erro) {
         mostrarErro({ mensagem: erro.message || "Erro ao carregar a demanda." });
     }

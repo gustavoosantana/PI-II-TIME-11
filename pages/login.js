@@ -1,7 +1,9 @@
 // AUTORIA: GUSTAVO
 
-// Abrir a tela de login encerra a sessao anterior (botao Sair)
+// Abrir a tela de login encerra a sessao anterior (botao Sair),
+// aqui na tela e no servidor
 sessionStorage.removeItem('usuario')
+fetch('/logout', { method: 'POST' }).catch(() => {})
 
 const form = document.getElementById('login-form')
 const CampoEmail = document.getElementById('email')

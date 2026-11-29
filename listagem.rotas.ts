@@ -2,6 +2,7 @@
 
 import { Router, Request, Response } from "express"
 import { getConn } from "./db"
+import { filtroDemandas } from "./permissoes"
 const rotasListagem = Router()
 
 // Formato de cada demanda
@@ -41,7 +42,6 @@ const SQL_DEMANDAS = `
     FROM demandas d
     JOIN projetos p ON p.id = d.id_projeto
     LEFT JOIN usuarios u ON u.id = d.id_responsavel
-    ORDER BY d.id
 `
 
 // Lista as demandas. Aceita filtros, busca e ordenação pela URL, por exemplo:
@@ -65,7 +65,9 @@ rotasListagem.get("/demandas", async (req: Request, res: Response) => {
     let conn
     try {
         conn = await getConn()
-        const consulta = await conn.execute(SQL_DEMANDAS)
+        // So as demandas que o perfil do usuario logado pode ver (permissoes.ts)
+        const filtro = filtroDemandas(req.usuario!)
+        const consulta = await conn.execute(SQL_DEMANDAS + ` WHERE ${filtro.sql} ORDER BY d.id`, filtro.binds)
         resultado = (consulta.rows ?? []) as Demanda[]
     } catch (erro) {
         console.error(erro)

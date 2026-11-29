@@ -5,6 +5,8 @@
 import { Router, Request, Response } from "express"
 // getConn pega uma conexão com o banco Oracle (arquivo db.ts, feito pela equipe)
 import { getConn } from "./db"
+// Regras de quais demandas cada perfil pode ver (permissoes.ts)
+import { filtroDemandas, Usuario } from "./permissoes"
 
 export const rotasDashboard = Router()
 
@@ -117,9 +119,11 @@ function contarPorTipo(demandas: Demanda[], tipo: string): number {
 // BUSCA NO BANCO
 // ---------------------------------------------------------------
 
-// Busca todas as demandas no banco Oracle e devolve uma lista no formato Demanda
-async function buscarDemandas(): Promise<Demanda[]> {
+// Busca no banco Oracle as demandas que o usuario logado pode ver
+// e devolve uma lista no formato Demanda
+async function buscarDemandas(usuario: Usuario): Promise<Demanda[]> {
     const conexao = await getConn()
+    const filtro = filtroDemandas(usuario)
 
     try {
         // Os nomes entre aspas (AS "titulo") fazem o Oracle devolver as colunas
@@ -135,7 +139,10 @@ async function buscarDemandas(): Promise<Demanda[]> {
                     u.nome AS "responsavel",
                     TO_CHAR(d.prazo_finalizacao, 'YYYY-MM-DD') AS "prazo"
              FROM demandas d
-             LEFT JOIN usuarios u ON u.id = d.id_responsavel`
+             JOIN projetos p ON p.id = d.id_projeto
+             LEFT JOIN usuarios u ON u.id = d.id_responsavel
+             WHERE ${filtro.sql}`,
+            filtro.binds
         )
 
         const linhas = resultado.rows as any[]
@@ -196,7 +203,7 @@ rotasDashboard.get("/dashboard", async (req: Request, res: Response) => {
     let demandas: Demanda[]
 
     try {
-        demandas = await buscarDemandas()
+        demandas = await buscarDemandas(req.usuario!)
     } catch (erro) {
         console.error(erro)
         return res.status(500).json({
