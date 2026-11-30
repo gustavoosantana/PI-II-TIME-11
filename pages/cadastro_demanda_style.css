@@ -1,4 +1,7 @@
 /* AUTOR: Eduardo Martins Colmati */
+/* Estilo das telas de Cadastro e de Edicao de demanda */
+
+/* Titulos: h1 laranja e h2 (nome de cada campo) azul-escuro */
 h1 {
     color: #FCA311;
     margin: 0 0 16px;
@@ -9,6 +12,7 @@ h2 {
     margin: 0 0 12px;
 }
 
+/* Pagina com fundo cinza e conteudo centralizado em coluna */
 body {
     margin: 0;
     min-height: 100vh;
@@ -20,6 +24,7 @@ body {
     align-items: center;
 }
 
+/* Cabecalho azul-escuro no topo, com marca, menu e usuario lado a lado */
 header {
     background-color: #14213D;
     color: #FFFFFF;
@@ -36,6 +41,7 @@ header {
     flex-wrap: wrap;
 }
 
+/* Nome do sistema no cabecalho (a segunda palavra fica laranja) */
 .marca {
     font-weight: bold;
     font-size: 17px;
@@ -44,6 +50,7 @@ header {
 .marca span {
     color:#FCA311;
 }
+/* Menu de navegacao; o link da pagina atual (.ativo) fica destacado */
 nav {
     display: flex;
     gap: 8px;
@@ -62,6 +69,7 @@ nav a.ativo {
     color: #FCA311;
 }
 
+/* Nome e perfil do usuario logado, no canto direito do cabecalho */
 .usuario {
     text-align: right;
     font-size: 13px;
@@ -72,11 +80,13 @@ nav a.ativo {
     font-size: 15px;
 }
 
+/* Links em geral: laranja e sem sublinhado */
 a {
     color: #FCA311;
     text-decoration: none;
 }
 
+/* Caixas de texto e de data, com borda laranja quando estao em foco */
 input[type="text"],
 input[type="date"] {
     border-radius: 10px;
@@ -93,6 +103,7 @@ input:focus {
     box-shadow: 0 0 0 2px rgba(252, 163, 17, 0.15);
 }
 
+/* Grupos de opcoes (Tipo, Prioridade, Status) um embaixo do outro */
 .opcoes {
     display: flex;
     flex-direction: column;
@@ -100,6 +111,7 @@ input:focus {
     margin-top: 10px;
 }
 
+/* Campos do formulario (texto e listas de selecao) */
 .campo {
     width: 100%;
     height: 35px;
@@ -112,6 +124,7 @@ input:focus {
     outline: none;
 }
 
+/* Botao de enviar (Cadastrar / Salvar Alteracoes) e a cor dele com o mouse em cima */
 button {
     margin-top: 10px;
     padding: 10px 16px;
@@ -128,6 +141,7 @@ button:hover {
     background-color: #e39200;
 }
 
+/* Cartao branco central que contem o formulario */
 .principal {
     background-color: #FFFFFF;
     border: 1px solid #E5E5E5;
@@ -142,6 +156,7 @@ button:hover {
     gap: 10px;
 }
 
+/* Faixa azul com o titulo no topo do cartao */
 #titulo {
     margin: -24px -24px 20px;
     padding: 12px 16px;
@@ -152,6 +167,7 @@ button:hover {
     border-radius: 8px 8px 0 0;
 }
 
+/* Mensagens de erro dos campos: escondidas ate o JavaScript mostrar */
 p {
     display: none;
     color: red;

@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Configuracao da pagina. Usa o mesmo estilo do cadastro; sessao.js confere o
+         login e edicao_demanda.js carrega e salva a demanda -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar Demanda</title>
@@ -11,6 +13,7 @@
 </head>
 <body>
 
+    <!-- Cabecalho com links para o menu (dashboard) e para sair -->
     <header>
         <h1>Acompanhamento de Demandas</h1>
         <a href="dashboard.html">Menu</a>
@@ -20,6 +23,8 @@
         
         <h1 id="titulo">Editar Demanda</h1>
     
+        <!-- Formulario ja vem preenchido com os dados atuais da demanda (edicao_demanda.js).
+             O <p> abaixo de cada campo e a mensagem de erro, escondida ate ser preciso -->
         <h2>Nome</h2>
         <input type="text" placeholder="Digite o nome da demanda" class="campo campo_nome">
         <p id="erro_nome">Digite o nome</p>
@@ -28,12 +33,14 @@
         <input type="text" placeholder="Digite a descrição da demanda" class="campo campo_desc">
         <p id="erro_desc">Digite a descrição</p>
 
+        <!-- Projeto: so aparecem os projetos aos quais o usuario esta vinculado -->
         <h2>Projeto Associado</h2>
         <select class="campo campo_assoc">
             <option value="">Selecione o projeto</option>
         </select>
         <p id="erro_assoc">Selecione o projeto</p>
 
+        <!-- Tipo da demanda -->
         <div class="opcoes">
             <h2>Tipo</h2>
             <div>
@@ -58,6 +65,7 @@
             <p id="erro_tipos">Escolha uma opção</p>
         </div>
     
+        <!-- Prioridade (a mudanca fica registrada no historico) -->
         <div class="opcoes">
             <h2>Prioridade</h2>
     
@@ -83,15 +91,18 @@
         </div>
     
         <!-- O status muda pelos botoes da tela de Detalhes, que seguem o ciclo de vida -->
+        <!-- Responsavel: lista de usuarios que o perfil pode atribuir (mudanca vai para o historico) -->
         <h2>Responsável</h2>
         <select class="campo campo_resp">
             <option value="">Sem responsável</option>
         </select>
 
+        <!-- Prazo de finalizacao. O servidor recusa data em feriado nacional -->
         <h2>Prazo de Finalização</h2>
         <input type="date" class = "data">
         <p id="erro_prazo">Selecione uma data</p>
     
+        <!-- Envia as alteracoes para PUT /demandas/:id e volta para os Detalhes -->
         <button class="botao">Salvar Alterações</button>
     </div>
 </body>

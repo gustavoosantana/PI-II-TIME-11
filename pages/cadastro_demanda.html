@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Configuracao da pagina, estilo e scripts: sessao.js confere o login e
+         cadastro_demanda.js envia o formulario para o servidor -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de Demanda</title>
@@ -11,6 +13,7 @@
 </head>
 <body>
 
+    <!-- Cabecalho com o nome do sistema, o menu e o usuario logado -->
     <header>
         <div class="cabecalho">
             <div class="marca">Cadastro de <span>Demandas</span></div>
@@ -22,6 +25,7 @@
                 <a href="login.html">Sair</a>
             </nav>
 
+            <!-- Nome e perfil de quem entrou, preenchidos pelo cadastro_demanda.js -->
             <div class="usuario">
                 <strong id="usuario_nome"></strong>
                 <span id="usuario_perfil"></span>
@@ -33,20 +37,25 @@
         
         <h1 id="titulo">Cadastrar Demanda</h1>
     
+        <!-- Titulo da demanda. O <p> logo abaixo de cada campo e a mensagem de erro,
+             escondida ate o campo ser enviado vazio -->
         <h2>Nome</h2>
         <input type="text" placeholder="Digite o nome da demanda" class="campo campo_nome">
         <p id="erro_nome">Digite o nome</p>
     
+        <!-- Descricao da demanda -->
         <h2>Descrição</h2>
         <input type="text" placeholder="Digite a descrição da demanda" class="campo campo_desc">
         <p id="erro_desc">Digite a descrição</p>
 
+        <!-- Projeto da demanda: a lista e preenchida com os projetos que o usuario pode ver -->
         <h2>Projeto Associado</h2>
         <select class="campo campo_assoc">
             <option value="">Selecione o projeto</option>
         </select>
         <p id="erro_assoc">Selecione o projeto</p>
 
+        <!-- Tipo da demanda (item 2.2.1 do escopo) -->
         <div class="opcoes">
             <h2>Tipo</h2>
             <div>
@@ -71,6 +80,7 @@
             <p id="erro_tipos">Escolha uma opção</p>
         </div>
     
+        <!-- Prioridade da demanda (item 2.2.2 do escopo) -->
         <div class="opcoes">
             <h2>Prioridade</h2>
     
@@ -95,6 +105,8 @@
             <p id="erro_prio">Escolha uma opção</p>
         </div>
     
+        <!-- Status: so informativo. Toda demanda nova comeca como Aberta (item 2.2.3);
+             o servidor ignora a opcao marcada aqui -->
         <div class="opcoes">
             <h2>Status</h2>
             <div>
@@ -124,6 +136,7 @@
             <p id="erro_status">Escolha uma opção</p>
         </div>
     
+        <!-- Prazo de finalizacao (opcional). O servidor recusa data em feriado nacional -->
         <h2>Prazo de Finalização</h2>
         <input type="date" class = "data">
         <p id="erro_prazo">Selecione uma data</p>

@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Configuracao da pagina: acentos, tela de celular, estilos (login.css e icones
+         do Font Awesome) e o script login.js, que faz o login -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="login.css">
@@ -10,18 +12,23 @@
     <script src="login.js" defer></script>
 </head>
 <body>
+    <!-- Cartao de login. O "novalidate" desliga a validacao do navegador:
+         quem confere os campos e mostra os erros e o login.js -->
     <form class="login-card" id="login-form" novalidate>
             <h2 class="login-text">Login</h2>
+            <!-- Campo de e-mail e o espaco onde aparece o erro dele -->
             <label for="email">E-mail</label>
             <input type="email" id="email" placeholder="email@..." required>
             <span class="error-message" id="emailError"></span>
             
+            <!-- Campo de senha com o icone de olho que mostra/esconde a senha -->
             <label for="senha">Senha</label>
             <div class="password-wrapper">
                 <input type="password" id="senha" placeholder="senha..." required>
                 <i class="fa-regular fa-eye" id="toggleSenha"></i>
             </div>
             <span class="error-message" id="senhaError"></span>
+            <!-- Envia o formulario: o login.js manda e-mail e senha para POST /login -->
             <button type="submit" class="login-btn">Entrar</button>
     </form>
 </body>

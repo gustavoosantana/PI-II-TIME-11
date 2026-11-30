@@ -1,3 +1,5 @@
+//AUTOR: Gustavo de Oliveira de Santana
+
 import express, {Request, Response} from 'express'
 import loginRotas, { exigirLogin } from './login'
 import { rotas } from './cadastro.rotas'

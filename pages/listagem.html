@@ -4,6 +4,8 @@
 <!-- Autor do arquivo: Enzo Carleti Teixeira -->
 
 <head>
+    <!-- Configuracao da pagina, estilo e scripts: sessao.js confere o login e
+         listagem.js busca as demandas na API e monta a tabela -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Listagem de Demandas</title>
@@ -13,6 +15,7 @@
 </head>
 <body>
 
+    <!-- Cabecalho com links para o menu, cadastro de nova demanda e sair -->
     <header>
         <h1>Acompanhamento de Demandas</h1>
         <a href="dashboard.html">Menu</a>
@@ -24,6 +27,7 @@
 
         <h1 id="titulo">Listagem de Demandas</h1>
 
+        <!-- Busca por titulo ou descricao (2 a 60 caracteres, conferido no listagem.js) -->
         <form class="busca" id="form_busca" novalidate>
             <input
                 type="text"
@@ -104,11 +108,13 @@
             </label>
         </div>
 
+        <!-- Mensagem de erro da busca e aviso de lista vazia (mostrados pelo listagem.js) -->
         <p class="erro" id="erroBusca" role="alert" hidden></p>
 
         <p class="sem_resultado" id="sem_resultado">
             Nenhuma demanda encontrada.
         </p>
+        <!-- Tabela de demandas com as colunas pedidas no item 2.2.9 do escopo -->
         <div class="tabela">
             <table>
                 <thead>
@@ -130,6 +136,7 @@
             </table>
         </div>
 
+        <!-- Total de demandas mostradas, preenchido pelo listagem.js -->
         <p class="total"></p>
 
     </div>

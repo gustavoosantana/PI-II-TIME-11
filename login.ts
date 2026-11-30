@@ -1,3 +1,4 @@
+//AUTOR: Eduardo Martins Colmati e Gustavo de Oliveira
 // Login do sistema (item 2.1 do escopo).
 // Ao entrar, o servidor cria uma sessao e guarda o numero dela em um cookie.
 // Toda rota protegida le o usuario por esse cookie: a tela nao informa quem e.
