@@ -6,7 +6,7 @@
     Cores usadas:
       #14213D azul escuro (cabeçalho, títulos)
       #FCA311 laranja (destaques)
-      #E5E5E5 cinza do fundo da página
+      #C3CDE0 azul acinzentado claro do fundo da página
       #C0392B vermelho (erros e demandas críticas)
 */
 
@@ -18,9 +18,11 @@
     box-sizing: border-box;
 }
 
+/* Fundo: branco um pouco mais escuro, puxado bem de leve para o azul,
+   para as caixas brancas se destacarem dele */
 body {
     margin: 0;
-    background-color: #E5E5E5;
+    background-color: #C3CDE0;
     color: #1F1F1F;
     font-family: 'Poppins', Arial, sans-serif;
 }
@@ -28,27 +30,88 @@ body {
 
 /* ---------- CABEÇALHO ---------- */
 
+/* display: flex: a marca e o título ficam na mesma linha, lado a lado.
+   flex-wrap: wrap: se a tela for estreita e não couber, o título desce
+   para a linha de baixo em vez de passar por cima da marca.
+   align-items: center alinha tudo pelo meio da altura. */
 header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
     background-color: #14213D;
-    padding: 20px 0;
+    padding: 20px 24px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
+/* Marca PlanetTrak à esquerda, feita só com CSS.
+   ::before cria um elemento extra no começo do header (1º item do flex).
+   - content: o texto que aparece (nome da marca)
+   - background-image: o símbolo (arquivo logo-planettrak.svg),
+     desenhado à esquerda; o padding-left abre espaço para ele */
+header::before {
+    content: "PlanetTrak";
+
+    /* Símbolo de 64px. O line-height igual à altura do símbolo (64px) faz
+       o texto ficar no meio dele na vertical. padding-left = 64 + 10 de espaço */
+    padding-left: 74px;
+    line-height: 64px;
+
+    background-image: url("logo-planettrak.svg");
+    background-size: 64px 64px;
+    background-repeat: no-repeat;
+    background-position: left center;   /* símbolo à esquerda, no meio da altura */
+
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Para o título ficar no centro exato da tela, ele precisa de um espaço
+   igual dos dois lados:
+   - à esquerda: a marca (header::before) com flex: 1
+   - à direita: um elemento vazio (header::after) também com flex: 1
+   Os dois crescem igual, então o título fica bem no meio. */
+header::before {
+    flex: 1;
+}
+
+/* padding-left igual ao da marca (74px): o flex divide igual só o espaço
+   que sobra, então os dois lados precisam ter o mesmo padding para
+   ficarem com a mesma largura e o título ficar no centro exato */
+header::after {
+    content: "";
+    flex: 1;
+    order: 1;      /* fica logo depois do título (antes do menu) */
+    padding-left: 74px;
+}
+
+/* width: 100% faz o menu ocupar a linha inteira, então ele sempre
+   fica embaixo da marca e do título, centralizado.
+   order: 2 coloca o menu por último (depois do header::after) */
 .menu {
+    order: 2;
+    width: 100%;
     display: flex;
     justify-content: center;
     gap: 24px;
     margin-top: 10px;
 }
 
+/* padding embaixo e borda transparente: deixam o espaço da linha laranja
+   já reservado, assim o menu não "pula" quando ela aparece no hover */
 .menu a {
     color: #ffffff;
     text-decoration: none;
     font-weight: bold;
+    padding: 4px 2px;
+    border-bottom: 2px solid transparent;
 }
 
+/* Ao passar o mouse: texto laranja e linha laranja embaixo */
 .menu a:hover {
     color: #FCA311;
+    border-bottom: 2px solid #FCA311;
 }
 
 h1 {
@@ -73,6 +136,7 @@ main {
 
 .filtro-dashboard {
     display: flex;            /* coloca label e select lado a lado */
+    flex-wrap: wrap;          /* se não couber (celular), desce para a linha de baixo */
     align-items: center;
     gap: 12px;                /* espaço entre eles */
 
@@ -108,7 +172,9 @@ main {
     cursor: pointer;
 }
 
-/* Quando o select está selecionado (clicado), a borda fica laranja */
+/* Quando o mouse passa por cima ou o select está selecionado (clicado),
+   a borda fica laranja */
+.filtro-dashboard select:hover,
 .filtro-dashboard select:focus {
     outline: none;
     border-color: #FCA311;
@@ -125,6 +191,11 @@ main {
 
     border-radius: 12px;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Ao passar o mouse, a sombra da seção fica mais forte */
+.secao-dashboard:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
 
@@ -176,6 +247,19 @@ tr:last-child td {
     border-bottom: none;
 }
 
+/* Coluna "Quantidade" (a última de cada linha): número em negrito e maior */
+td:last-child {
+    font-weight: bold;
+    font-size: 18px;
+    color: #14213D;
+}
+
+/* Primeira linha do corpo da tabela (Total): negrito e fundo laranja claro */
+tbody tr:first-child td {
+    font-weight: bold;
+    background-color: #FFF4E0;
+}
+
 /* Linha fica cinza claro quando o mouse passa por cima */
 tbody tr:hover {
     background-color: #F7F7F7;
@@ -193,13 +277,48 @@ tbody tr:hover {
     border-radius: 8px;
 }
 
+/* A lista vira uma linha de caixinhas lado a lado (flex) e sem bolinhas
+   (list-style: none). flex-wrap faz as caixinhas descerem se não couberem. */
 ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
     margin: 0;
-    padding-left: 20px;
+    padding-left: 0;
+    list-style: none;
 }
 
+/* Cada item (ex.: "Alta: 3") vira uma caixinha branca */
 li {
-    margin: 8px 0;
+    background-color: #FFFFFF;
+    padding: 12px 18px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* O número de cada caixinha: maior, em negrito e azul-escuro */
+li span {
+    font-size: 20px;
+    font-weight: bold;
+    color: #14213D;
+}
+
+/* Uma cor para cada prioridade (os ids já existem no dashboard.html) */
+#critica {
+    color: #C0392B;     /* vermelho */
+}
+
+#alta {
+    color: #FCA311;     /* laranja */
+}
+
+#media {
+    color: #14213D;     /* azul escuro */
+}
+
+#baixa {
+    color: #777777;     /* cinza */
 }
 
 
@@ -224,6 +343,13 @@ li {
 /* Barra laranja para as próximas do prazo */
 .prazos {
     border-left: 4px solid #FCA311;
+}
+
+/* Ao passar o mouse, o card fica branco e ganha sombra */
+.criticas:hover,
+.prazos:hover {
+    background-color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
 }
 
 .criticas p,

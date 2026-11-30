@@ -15,7 +15,9 @@ h2 {
 body {
     margin: 0;
     min-height: 100vh;
-    background-color: #E5E5E5;
+    /* Fundo azul acinzentado claro (o mesmo do dashboard), para as caixas
+       brancas se destacarem */
+    background-color: #C3CDE0;
     color: #000000;
     font-family: 'Poppins', sans-serif;
     display: flex;
@@ -23,15 +25,75 @@ body {
     align-items: center;
 }
 
-/* Header do site, cor e centralização geral*/
+/* Header do site: marca PlanetTrak à esquerda, título no centro e,
+   na linha de baixo, os links centralizados.
+   flex-wrap: wrap deixa os itens quebrarem para a linha de baixo.
+   box-sizing: border-box faz o padding entrar nos 100% de largura. */
 header {
     background-color: #14213D;
     color: #ffffff;
     width: 100%;
+    box-sizing: border-box;
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
-    flex-direction: column;
-    padding: 16px 0;
+    padding: 20px 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Marca PlanetTrak (símbolo + nome), criada só pelo CSS com ::before.
+   Tem largura fixa de 200px (já contando o espaço do símbolo). */
+header::before {
+    content: "PlanetTrak";
+    width: 200px;
+    box-sizing: border-box;
+
+    /* Símbolo de 64px; line-height de 64px deixa o texto no meio dele */
+    padding-left: 74px;
+    line-height: 64px;
+    background-image: url("logo-planettrak.svg");
+    background-size: 64px 64px;
+    background-repeat: no-repeat;
+    background-position: left center;
+
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Título do header: ocupa o espaço do meio (flex: 1) e tem uma margem
+   de 200px à direita, igual à largura da marca. Assim sobra o mesmo
+   espaço dos dois lados e o texto fica no centro exato da tela. */
+header h1 {
+    flex: 1;
+    margin: 0 200px 0 0;
+    text-align: center;
+}
+
+/* Elemento invisível que ocupa a linha inteira (width: 100%) e força
+   os links a irem para a linha de baixo. order: 1 coloca ele depois do título */
+header::after {
+    content: "";
+    width: 100%;
+    order: 1;
+}
+
+/* Links do header: brancos, na linha de baixo (order: 2), com uma
+   linha laranja embaixo quando o mouse passa por cima */
+header a {
+    order: 2;
+    margin: 10px 12px 0;
+    padding: 4px 2px;
+    color: #FFFFFF;
+    font-weight: bold;
+    border-bottom: 2px solid transparent;
+}
+
+header a:hover {
+    color: #FCA311;
+    text-decoration: none;
+    border-bottom: 2px solid #FCA311;
 }
 
 /* Links da cor laranja */
@@ -96,7 +158,8 @@ button:hover {
 /* Cor e centralização da área da tabela de demandas */
 .principal {
     background-color: #FFFFFF;
-    border: 1px solid #E5E5E5;
+    /* Sombra no lugar da borda, igual às caixas do dashboard */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -160,10 +223,13 @@ button:hover {
     overflow-x: auto;
 }
 
+/* overflow: hidden faz os cantos arredondados aparecerem na tabela */
 table {
     width: 100%;
     border-collapse: collapse;
     font-size: 14px;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 /* Cor e centralização do cabeçalho da tabela de demandas */

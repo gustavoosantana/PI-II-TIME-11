@@ -6,7 +6,7 @@
 :root {
     --azul: #14213D;
     --laranja: #FCA311;
-    --cinza: #E5E5E5;
+    --cinza: #C3CDE0;   /* fundo azul acinzentado claro (o mesmo do dashboard) */
     --branco: #FFFFFF;
     --borda: #CCCCCC;
     --texto-claro: #55637D;
@@ -31,51 +31,99 @@ body {
 }
 
 /* ----- Cabecalho ----- */
+/* Header igual ao das outras telas: marca PlanetTrak à esquerda,
+   nome da tela no centro e o menu na linha de baixo.
+   flex-wrap: wrap deixa os itens quebrarem para a linha de baixo. */
 header {
     background-color: var(--azul);
     color: var(--branco);
-    padding: 16px 0;
-}
-
-.cabecalho {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 20px;
+    padding: 20px 24px;
     display: flex;
-    align-items: center;
-    gap: 24px;
     flex-wrap: wrap;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-.marca {
+/* Elemento invisível que ocupa a linha inteira (width: 100%) e força
+   o menu a ir para a linha de baixo. order: 1 = depois do título e do usuario */
+header::after {
+    content: "";
+    width: 100%;
+    order: 1;
+}
+
+/* Marca PlanetTrak (símbolo + nome), criada só pelo CSS com ::before.
+   Tem largura fixa de 200px (já contando o espaço do símbolo). */
+header::before {
+    content: "PlanetTrak";
+    width: 200px;
+    box-sizing: border-box;
+
+    /* Símbolo de 64px; line-height de 64px deixa o texto no meio dele */
+    padding-left: 74px;
+    line-height: 64px;
+    background-image: url("logo-planettrak.svg");
+    background-size: 64px 64px;
+    background-repeat: no-repeat;
+    background-position: left center;
+
+    color: var(--branco);
+    font-size: 22px;
     font-weight: bold;
-    font-size: 17px;
 }
 
-.marca span {
+/* display: contents faz a div .cabecalho "sumir" do layout: o nome da tela,
+   o menu e o usuario passam a ser arrumados direto pelo flex do header */
+.cabecalho {
+    display: contents;
+}
+
+/* Nome da tela no centro, com o mesmo visual do título das outras telas.
+   flex: 1 ocupa o meio; como a marca (esquerda) e o usuario (direita)
+   têm 200px cada, o texto fica no centro exato da tela. */
+.marca {
+    flex: 1;
+    text-align: center;
     color: var(--laranja);
+    font-size: 32px;
+    font-weight: bold;
 }
 
-/* O margin-right auto empurra o usuario para a direita */
+/* Menu na linha de baixo (order: 2, depois do header::after),
+   ocupando a largura toda e com os links centralizados */
 nav {
+    order: 2;
+    width: 100%;
     display: flex;
-    gap: 8px;
-    margin-right: auto;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 10px;
 }
 
+/* Links do menu: brancos, com linha laranja embaixo no hover (igual às outras telas) */
 nav a {
     color: var(--branco);
+    font-weight: bold;
     text-decoration: none;
-    padding: 6px 12px;
-    border-radius: 6px;
+    padding: 4px 2px;
+    border-bottom: 2px solid transparent;
 }
 
-nav a.ativo {
-    background-color: rgba(255, 255, 255, 0.15);
+nav a:hover {
     color: var(--laranja);
+    border-bottom: 2px solid var(--laranja);
 }
 
+/* Link da página atual: laranja com a linha embaixo */
+nav a.ativo {
+    color: var(--laranja);
+    border-bottom: 2px solid var(--laranja);
+}
+
+/* Nome e perfil do usuario logado, no canto direito.
+   Largura de 200px, igual à da marca, para o título ficar centralizado */
 .usuario {
+    width: 200px;
     text-align: right;
     font-size: 13px;
 }
@@ -111,17 +159,26 @@ h1 {
     margin-top: 16px;
 }
 
+/* Caixa branca com sombra no lugar da borda (igual ao dashboard).
+   Ao passar o mouse, a sombra fica mais forte. */
 .card {
     background-color: var(--branco);
-    border: 1px solid var(--borda);
     border-radius: 10px;
     padding: 20px;
     margin-bottom: 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
+.card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Título de cada caixa com a barra laranja à esquerda (igual ao dashboard) */
 .card h2 {
     font-size: 17px;
     margin-bottom: 12px;
+    border-left: 5px solid var(--laranja);
+    padding-left: 10px;
 }
 
 .apoio {

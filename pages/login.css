@@ -8,24 +8,45 @@
   font-family: Arial, sans-serif;
 }
 
-/* Fundo dividido na diagonal (azul e cinza) e cartao de login centralizado na tela */
+/* Fundo dividido na diagonal (azul e azul acinzentado claro, o mesmo
+   fundo do dashboard) e cartao de login centralizado na tela */
 body {
-    background-color: #E5E5E5;
+    background-color: #C3CDE0;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     background: linear-gradient(
-    152deg, 
-    #001f3f 50%,     
-    #e5e5e5 50%      
+    152deg,
+    #14213D 50%,
+    #C3CDE0 50%
   );
 }
 
-/* Titulo "Login" do cartao */
+/* Marca PlanetTrak (símbolo + nome) no topo do cartão, criada só pelo
+   CSS com ::before. align-self: center centraliza só ela no cartão. */
+.login-card::before {
+    content: "PlanetTrak";
+    align-self: center;
+    margin-bottom: 10px;
+
+    /* Símbolo de 64px; line-height de 64px deixa o texto no meio dele */
+    padding-left: 74px;
+    line-height: 64px;
+    background-image: url("logo-planettrak.svg");
+    background-size: 64px 64px;
+    background-repeat: no-repeat;
+    background-position: left center;
+
+    color: #14213D;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Titulo "Login" do cartao, centralizado */
 .login-text {
     color: #14213d;
-    padding-left: 35%;
+    text-align: center;
 }
 
 /* Cartao branco do formulario, com os campos um embaixo do outro */

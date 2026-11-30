@@ -16,7 +16,9 @@ h2 {
 body {
     margin: 0;
     min-height: 100vh;
-    background-color: #E5E5E5;
+    /* Fundo azul acinzentado claro (o mesmo do dashboard), para o cartão
+       branco do formulário se destacar */
+    background-color: #C3CDE0;
     color: #000000;
     font-family: 'Poppins', sans-serif;
     display: flex;
@@ -24,53 +26,131 @@ body {
     align-items: center;
 }
 
-/* Cabecalho azul-escuro no topo, com marca, menu e usuario lado a lado */
+/* Cabecalho azul-escuro no topo, ocupando a largura toda (width: 100%).
+   É usado pelas duas telas:
+   - Cadastro: marca PlanetTrak + .cabecalho (nome da tela, menu e usuario)
+   - Edicao: marca PlanetTrak + titulo no centro + links na linha de baixo
+   flex-wrap: wrap deixa os itens quebrarem para a linha de baixo.
+   box-sizing: border-box faz o padding entrar nos 100% de largura. */
 header {
     background-color: #14213D;
     color: #FFFFFF;
-    padding: 16px 0;
-}
-
-.cabecalho {
-    width: 1500px;
-    margin: 0 auto;
-    padding: 0 20px;
+    width: 100%;
+    box-sizing: border-box;
     display: flex;
-    align-items: center;
-    gap: 24px;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* Nome do sistema no cabecalho (a segunda palavra fica laranja) */
-.marca {
+/* Marca PlanetTrak (símbolo + nome), criada só pelo CSS com ::before.
+   Tem largura fixa de 200px (já contando o espaço do símbolo). */
+header::before {
+    content: "PlanetTrak";
+    width: 200px;
+    box-sizing: border-box;
+
+    /* Símbolo de 64px; line-height de 64px deixa o texto no meio dele */
+    padding-left: 74px;
+    line-height: 64px;
+    background-image: url("logo-planettrak.svg");
+    background-size: 64px 64px;
+    background-repeat: no-repeat;
+    background-position: left center;
+
+    color: #FFFFFF;
+    font-size: 22px;
     font-weight: bold;
-    font-size: 17px;
 }
 
-.marca span {
-    color:#FCA311;
+/* Edicao: o título ocupa o meio (flex: 1) com margem de 200px à direita,
+   igual à largura da marca, então fica no centro exato da tela */
+header > h1 {
+    flex: 1;
+    margin: 0 200px 0 0;
+    text-align: center;
 }
-/* Menu de navegacao; o link da pagina atual (.ativo) fica destacado */
+
+/* Edicao: elemento invisível que ocupa a linha inteira e força os links
+   a irem para a linha de baixo (order: 1 = depois do título) */
+header::after {
+    content: "";
+    width: 100%;
+    order: 1;
+}
+
+/* Edicao: links do header na linha de baixo (order: 2), brancos,
+   com linha laranja embaixo quando o mouse passa por cima */
+header > a {
+    order: 2;
+    margin: 10px 12px 0;
+    padding: 4px 2px;
+    color: #FFFFFF;
+    font-weight: bold;
+    border-bottom: 2px solid transparent;
+}
+
+header > a:hover {
+    color: #FCA311;
+    border-bottom: 2px solid #FCA311;
+}
+
+/* Cadastro: o header fica igual ao das outras telas (marca à esquerda,
+   título no centro, menu na linha de baixo).
+   display: contents faz a div .cabecalho "sumir" do layout: o nome da tela,
+   o menu e o usuario passam a ser arrumados direto pelo flex do header. */
+.cabecalho {
+    display: contents;
+}
+
+/* Nome da tela no centro, com o mesmo visual do título das outras telas.
+   flex: 1 ocupa o meio; como a marca (esquerda) e o usuario (direita)
+   têm 200px cada, o texto fica no centro exato da tela. */
+.marca {
+    flex: 1;
+    text-align: center;
+    color: #FCA311;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Menu na linha de baixo (order: 2, depois do header::after),
+   ocupando a largura toda e com os links centralizados */
 nav {
+    order: 2;
+    width: 100%;
     display: flex;
-    gap: 8px;
-    margin-right: auto;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 10px;
 }
 
+/* Links do menu: brancos, com linha laranja embaixo no hover (igual às outras telas) */
 nav a {
     color: #FFFFFF;
+    font-weight: bold;
     text-decoration: none;
-    padding: 6px 12px;
-    border-radius: 6px;
+    padding: 4px 2px;
+    border-bottom: 2px solid transparent;
 }
 
-nav a.ativo {
-    background-color: rgba(255, 255, 255, 0.15);
+nav a:hover {
     color: #FCA311;
+    border-bottom: 2px solid #FCA311;
 }
 
-/* Nome e perfil do usuario logado, no canto direito do cabecalho */
+/* Link da página atual: laranja com a linha embaixo */
+nav a.ativo {
+    color: #FCA311;
+    border-bottom: 2px solid #FCA311;
+}
+
+/* Nome e perfil do usuario logado, no canto direito.
+   Largura de 200px, igual à da marca, para o título ficar centralizado */
 .usuario {
+    width: 200px;
     text-align: right;
     font-size: 13px;
 }
@@ -144,7 +224,8 @@ button:hover {
 /* Cartao branco central que contem o formulario */
 .principal {
     background-color: #FFFFFF;
-    border: 1px solid #E5E5E5;
+    /* Sombra no lugar da borda, igual às caixas do dashboard */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
     justify-content: center;

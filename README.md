@@ -2,7 +2,7 @@
 
 Nome Projeto: Sistema De Acompanhamento De Demandas De Desenvolvimento
 
-Nome dos Integrantes: Eduardo Martins Colmati, Enzo Carleti Teixeira, Gustavo de Oliveira de Santana, José Gabriel Bedani
+Nome dos Integrantes: Eduardo Martins Colmati, Enzo Carleti Teixeira, Gabriel Lopes Londe Rodrigues, Gustavo de Oliveira de Santana, José Gabriel Bedani
 
 Curso: Engenharia de Software
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 8 245 248" width="64" height="64">
+  <!--
+    Autor: Enzo Carleti Teixeira
+    Símbolo da marca PlanetTrak: um planeta azul com duas faixas verdes
+    passando por cima dele. Todas as partes têm borda preta.
+    Os pontos (x,y) seguem o desenho original, numa área de 300x300.
+  -->
+
+  <!-- Planeta azul (desenhado primeiro, fica por baixo das faixas) -->
+  <path d="M 150 104
+           C 200 100 238 140 240 185
+           C 242 230 200 250 150 250
+           C 100 250 62 225 62 185
+           C 62 140 100 106 150 104 Z"
+        fill="#4250C8" stroke="#000000" stroke-width="4"/>
+
+  <!-- As duas faixas verdes têm só linhas retas: os lados são paralelos,
+       a grossura é sempre a mesma (40) e os cantos são vivos (miter). -->
+
+  <!-- Faixa verde de cima: desce da direita para a esquerda e faz um gancho -->
+  <polygon points="182,18 206,50 118,116 139,144 107,168 62,108"
+           fill="#22B155" stroke="#000000" stroke-width="4" stroke-linejoin="miter"/>
+
+  <!-- Faixa verde de baixo: sobe da esquerda para a direita, com a ponta virada para cima -->
+  <polygon points="128,190 216,124 189,88 221,64 272,132 152,222"
+           fill="#22B155" stroke="#000000" stroke-width="4" stroke-linejoin="miter"/>
+</svg>
