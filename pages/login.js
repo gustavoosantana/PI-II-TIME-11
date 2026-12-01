@@ -24,11 +24,13 @@ toggleSenha.addEventListener('click', () => {
     }
 })
 
+// Ao clicar em Entrar
 form.addEventListener('submit', async (e) => {
-    e.preventDefault()
-    const email = CampoEmail.value.trim()
+    e.preventDefault() // impede o formulario de recarregar a pagina
+    const email = CampoEmail.value.trim() // e-mail sem espacos nas pontas
     const senha = CampoSenha.value
 
+    // Limpa os erros da tentativa anterior
     emailError.textContent = ''
     senhaError.textContent = ''
     CampoEmail.classList.remove('error')
@@ -42,7 +44,7 @@ form.addEventListener('submit', async (e) => {
         senhaError.textContent = 'Informe a senha'
         CampoSenha.classList.add('error')
     }
-    if (email === '' || senha === '') return
+    if (email === '' || senha === '') return // campo vazio: nem chama o servidor
 
     // Confere e-mail e senha no banco pela rota POST /login
     try {
@@ -51,8 +53,9 @@ form.addEventListener('submit', async (e) => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, senha })
         })
-        const json = await resposta.json()
+        const json = await resposta.json() // usuario (se deu certo) ou mensagem de erro
 
+        // 401 (senha errada) ou outro erro: mostra a mensagem abaixo da senha
         if (!resposta.ok) {
             senhaError.textContent = json.mensagem || 'Email ou senha incorretos'
             CampoSenha.classList.add('error')
@@ -61,8 +64,9 @@ form.addEventListener('submit', async (e) => {
 
         // Guarda quem entrou, para as outras telas saberem o usuario
         sessionStorage.setItem('usuario', JSON.stringify(json))
-        window.location.href = 'dashboard.html'
+        window.location.href = 'dashboard.html' // entrou: abre o dashboard
     } catch (erro) {
+        // Nem chegou ao servidor (desligado ou sem rede)
         senhaError.textContent = 'Servidor indisponível'
     }
 })

@@ -91,6 +91,7 @@ export interface Acesso {
 
 // Devolve null se a demanda nao existir
 export async function acessoDemanda(conn: any, usuario: Usuario, idDemanda: number): Promise<Acesso | null> {
+    // Le o status, o responsavel e se o usuario esta vinculado ao projeto da demanda
     const r = await conn.execute(
         `SELECT d.status AS "status", d.id_responsavel AS "responsavel",
                 CASE WHEN ${SQL_VINCULADO} THEN 1 ELSE 0 END AS "vinculado"
@@ -98,7 +99,8 @@ export async function acessoDemanda(conn: any, usuario: Usuario, idDemanda: numb
          WHERE d.id = :id`,
         { id: idDemanda, usuario: usuario.id }
     )
-    const demanda = r.rows?.[0]
+    const demanda = r.rows?.[0] // primeira (e unica) linha da consulta
+    // Demanda inexistente: quem chamou responde 404
     if (!demanda) {
         return null
     }
@@ -142,11 +144,12 @@ export async function motivoNaoPodeCadastrar(conn: any, usuario: Usuario, idProj
     if (usuario.perfil === ADMINISTRADOR) {
         return null
     }
+    // Membro da Equipe nunca cadastra
     if (usuario.perfil !== LIDER) {
         return "Somente Administrador ou Lider de Projeto cadastra demandas."
     }
     if (!(await projetoVinculado(conn, usuario, idProjeto))) {
         return "Voce so pode cadastrar demandas nos projetos aos quais esta vinculado."
     }
-    return null
+    return null // Lider vinculado ao projeto: pode cadastrar
 }

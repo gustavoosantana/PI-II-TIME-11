@@ -11,17 +11,24 @@
 <html lang="pt-BR">
 
 <head>
+    <!-- Acentos em portugues aparecem certos -->
     <meta charset="UTF-8">
+    <!-- A tela se ajusta a largura do celular -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Nome que aparece na aba do navegador -->
     <title>Detalhes da Demanda</title>
+    <!-- Estilo desta tela -->
     <link rel="stylesheet" href="detalhes.demanda.style.css">
 </head>
 
 <body>
+    <!-- Faixa do topo: nome do sistema, menu e usuario logado -->
     <header>
         <div class="cabecalho">
+            <!-- Nome do sistema; o span recebe a cor de destaque -->
             <div class="marca">Acompanhamento de <span>Demandas</span></div>
 
+            <!-- Menu entre as telas; "ativo" marca a tela atual -->
             <nav>
                 <a href="dashboard.html">Dashboard</a>
                 <a href="listagem.html" class="ativo">Demandas</a>
@@ -30,6 +37,7 @@
 
             </nav>
 
+            <!-- Nome e perfil de quem entrou, preenchidos pelo detalhes.demanda.js -->
             <div class="usuario">
                 <strong id="usuario_nome"></strong>
                 <span id="usuario_perfil"></span>
@@ -37,6 +45,7 @@
         </div>
     </header>
 
+    <!-- Conteudo principal da tela -->
     <main>
         <!--
           Botao de voltar para a listagem.
@@ -56,17 +65,21 @@
             Editar demanda
         </a>
 
+        <!-- Titulo da demanda -->
         <h1 id="titulo"></h1>
 
+        <!-- Pilulas de status, prioridade e tipo -->
         <div class="etiquetas">
             <span id="etiqueta_status" class="etiqueta"></span>
             <span id="etiqueta_prioridade" class="etiqueta"></span>
             <span id="etiqueta_tipo" class="etiqueta"></span>
         </div>
 
+        <!-- Duas colunas: conteudo a esquerda e informacoes a direita -->
         <div class="colunas">
             <!-- Coluna do conteudo -->
             <div>
+                <!-- Cartao da descricao da demanda -->
                 <div class="card">
                     <h2>Descricao</h2>
                     <p id="descricao"></p>
@@ -80,16 +93,19 @@
                     <div id="botoes_status"></div>
                 </div>
 
+                <!-- Cartao dos comentarios: formulario para escrever e lista dos ja enviados -->
                 <div class="card">
                     <h2>Comentarios <span class="data" id="contador"></span></h2>
 
                     <form id="form_comentario">
                         <label for="comentario">Escrever um comentario</label>
                         <textarea id="comentario" placeholder="Registre uma duvida ou uma observacao"></textarea>
+                        <!-- Aviso de erro, escondido ate o comentario sair vazio -->
                         <p class="erro" id="erro_comentario"></p>
                         <button type="submit" class="botao principal">Enviar comentario</button>
                     </form>
 
+                    <!-- Os comentarios entram aqui -->
                     <div id="lista_comentarios"></div>
                 </div>
             </div>
@@ -99,17 +115,20 @@
                 <div class="card">
                     <h2>Informacoes</h2>
 
+                    <!-- Lista de rotulo e valor (numero, projeto, responsavel, datas) -->
                     <dl class="ficha" id="ficha"></dl>
                 </div>
 
                 <div class="card">
                     <h2>Historico de alteracoes</h2>
+                    <!-- Cada alteracao da demanda vira um item desta lista -->
                     <ul id="lista_historico"></ul>
                 </div>
             </div>
         </div>
     </main>
 
+    <!-- Primeiro confere o login (sessao.js), depois monta a tela -->
     <script src="sessao.js"></script>
     <script src="detalhes.demanda.js"></script>
 </body>

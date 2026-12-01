@@ -22,6 +22,7 @@
     box-sizing: border-box;
 }
 
+/* Fundo cinza-azulado, texto azul escuro e fonte da tela inteira */
 body {
     font-family: Arial, Helvetica, sans-serif;
     background-color: var(--cinza);
@@ -146,6 +147,7 @@ main {
     margin-bottom: 12px;
 }
 
+/* Titulo da demanda */
 h1 {
     font-size: 26px;
     margin: 8px 0;
@@ -181,6 +183,7 @@ h1 {
     padding-left: 10px;
 }
 
+/* Texto de apoio, menor e mais claro (ex.: "Status atual: ...") */
 .apoio {
     color: var(--texto-claro);
     font-size: 13px;
@@ -195,6 +198,7 @@ h1 {
     margin-bottom: 8px;
 }
 
+/* Formato de pilula: cantos redondos, letra pequena em negrito */
 .etiqueta {
     border: 1px solid var(--borda);
     border-radius: 20px;
@@ -224,17 +228,20 @@ h1 {
     cursor: pointer;
 }
 
+/* Botao de acao principal: laranja */
 .principal {
     background-color: var(--laranja);
     color: var(--azul);
 }
 
+/* Botao de cancelar: borda vermelha, porque a acao nao tem volta */
 .perigo {
     background-color: var(--branco);
     border-color: var(--vermelho);
     color: var(--vermelho);
 }
 
+/* Botao discreto: fundo branco com borda (Voltar e Editar) */
 .secundario {
     background-color: var(--branco);
     border: 1px solid var(--borda);
@@ -245,6 +252,7 @@ h1 {
     font-weight: bold;
 }
 
+/* Os botoes de status lado a lado, quebrando linha se faltar espaco */
 #botoes_status {
     display: flex;
     gap: 12px;
@@ -265,6 +273,7 @@ textarea {
     resize: vertical;
 }
 
+/* Rotulo acima da caixa de comentario */
 label {
     display: block;
     font-weight: bold;
@@ -285,10 +294,12 @@ label {
     padding: 12px 0;
 }
 
+/* Texto do comentario, abaixo do nome do autor */
 .comentario p {
     margin-top: 4px;
 }
 
+/* Data e hora em letra pequena e cinza */
 .data {
     color: var(--texto-claro);
     font-size: 13px;
@@ -304,11 +315,13 @@ label {
     border-bottom: 1px solid var(--borda);
 }
 
+/* Valor da linha da ficha em negrito */
 .ficha dd {
     font-weight: bold;
     text-align: right;
 }
 
+/* Destaque em vermelho para informacao que pede atencao */
 .atencao {
     color: var(--vermelho);
 }
@@ -320,16 +333,19 @@ label {
     font-weight: normal;
 }
 
+/* Lista do historico sem as bolinhas padrao */
 #lista_historico {
     list-style: none;
 }
 
+/* Cada alteracao do historico separada por uma linha fina */
 #lista_historico li {
     border-top: 1px solid var(--borda);
     padding: 10px 0;
     font-size: 14px;
 }
 
+/* No historico, autor e data ficam na linha de baixo */
 #lista_historico .data {
     display: block;
 }
@@ -342,6 +358,7 @@ label {
         grid-template-columns: 1fr;
     }
 
+    /* Base de todos os botoes da tela */
     .botao {
         width: 100%;
     }

@@ -107,6 +107,8 @@ rotas.post("/demandas", async (req: Request, res: Response) => {
             }
         }
 
+        // Grava a demanda nova sempre com status Aberta e as datas de criacao e
+        // atualizacao no horario de Brasilia.
         // A data vai como texto AAAA-MM-DD: um Date do JavaScript e meia-noite
         // em Londres, e no horario de Brasilia viraria o dia anterior
         await conn.execute(
@@ -117,7 +119,7 @@ rotas.post("/demandas", async (req: Request, res: Response) => {
                 tipo: tipo,
                 prioridade: prioridade,
                 id_projeto: id_projeto,
-                id_responsavel: id_responsavel || null,
+                id_responsavel: id_responsavel || null, // sem responsavel: grava vazio (NULL)
                 prazo_finalizacao: dataConvertida ? String(data_finalizacao).slice(0, 10) : null
             },
             { autoCommit: true }

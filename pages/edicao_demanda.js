@@ -107,6 +107,7 @@ botao.addEventListener("click", async (e) => {
 
 // Ao abrir a tela, preenche o formulario com os dados atuais da demanda
 async function carregarDemanda() {
+    // Numero da demanda vem no endereco: edicao_demanda.html?id=3
     const id = new URLSearchParams(window.location.search).get("id");
     if (!id) {
         mostrarErro({ mensagem: "Abra a edição pela tela de Detalhes da demanda." });
@@ -114,8 +115,10 @@ async function carregarDemanda() {
     }
 
     try {
+        // Reaproveita a rota da tela de Detalhes, que ja traz a demanda e as permissoes
         const resposta = await fetch(`${API_BASE_URL}/api/demanda/${id}`);
         const dados = await resposta.json();
+        // Demanda inexistente ou sem acesso: mostra a mensagem do servidor
         if (!resposta.ok) {
             mostrarErro(dados);
             return;
@@ -128,15 +131,18 @@ async function carregarDemanda() {
             return;
         }
 
+        // Carrega as listas de projetos e responsaveis antes de marcar os valores
         await preencherProjetos();
         await preencherResponsaveis();
 
         const demanda = dados.demanda;
+        // Preenche cada campo com o valor atual
         campo_nome.value = demanda.titulo;
         campo_desc.value = demanda.descricao;
         // Seleciona na lista o projeto atual da demanda (a API devolve o nome)
         const opcao = [...campo_assoc.options].find((o) => o.text === demanda.projeto);
         if (opcao) campo_assoc.value = opcao.value;
+        // Responsavel e prazo podem estar vazios
         campo_resp.value = demanda.id_responsavel ? String(demanda.id_responsavel) : "";
         campo_data.value = demanda.prazo || "";
 
@@ -146,11 +152,13 @@ async function carregarDemanda() {
                 opcao.checked = opcao.value === valor;
             });
         };
-        marcar("Tipo", demanda.tipo);
-        marcar("Prioridade", demanda.prioridade);
+        marcar("Tipo", demanda.tipo); // radio do tipo
+        marcar("Prioridade", demanda.prioridade); // radio da prioridade
     } catch (erro) {
+        // Falha de rede ou do servidor
         mostrarErro({ mensagem: erro.message || "Erro ao carregar a demanda." });
     }
 }
 
+// Ao abrir a tela, busca a demanda
 carregarDemanda();

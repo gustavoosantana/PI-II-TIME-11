@@ -43,6 +43,7 @@ export async function exigirLogin(req: Request, res: Response, next: NextFunctio
         return res.status(401).json({ mensagem: "Entre no sistema pela tela de login.", erro: "Entre no sistema pela tela de login." })
     }
 
+    // Busca o usuario da sessao no banco, para ter o perfil atual
     let conn
     let usuario
     try {
@@ -79,6 +80,8 @@ loginRotas.post('/login', async (req: Request, res: Response) => {
     let conn
     try {
         conn = await getConn()
+        // Procura o usuario com este e-mail (sem diferenciar maiuscula) e esta senha.
+        // A senha nao volta na resposta: o SELECT nao pede a coluna senha.
         const result = await conn.execute(
             `SELECT id AS "id", nome AS "nome", email AS "email", perfil AS "perfil"
              FROM usuarios WHERE LOWER(email) = LOWER(:email) AND senha = :senha`,
@@ -95,12 +98,12 @@ loginRotas.post('/login', async (req: Request, res: Response) => {
         sessoes.set(sessao, usuarioEncontrado.id)
         res.setHeader('Set-Cookie', `sessao=${sessao}; Path=/; HttpOnly; SameSite=Lax`)
 
-        return res.status(200).json(usuarioEncontrado)
+        return res.status(200).json(usuarioEncontrado) // devolve o usuario para a tela guardar
     } catch (erro) {
         console.error(erro)
         return res.status(500).json({ mensagem: "Erro ao consultar o banco de dados" })
     } finally {
-        if (conn) await conn.close()
+        if (conn) await conn.close() // devolve a conexao ao pool
     }
 })
 

@@ -107,24 +107,25 @@ async function criarDemanda(demanda) {
 
 // Preenche a lista de projetos com o que existe no banco
 async function preencherProjetos() {
-    const projetos = await listarProjetos();
-    projetos.forEach((p) => campo_assoc.add(new Option(p.nome, p.id)));
+    const projetos = await listarProjetos(); // GET /projetos (so os que o usuario pode ver)
+    projetos.forEach((p) => campo_assoc.add(new Option(p.nome, p.id))); // uma opcao por projeto: nome visivel, id como valor
 }
-preencherProjetos();
+preencherProjetos(); // preenche a lista assim que a tela abre
 
+// Junta os campos do formulario e envia para o servidor
 async function formularioDemanda() {
 
     const demanda = {
         titulo: campo_nome.value,
         descricao: campo_desc.value,
-        tipo: document.querySelector('input[name="Tipo"]:checked')?.value,
+        tipo: document.querySelector('input[name="Tipo"]:checked')?.value, // radio marcado (ou undefined)
         prioridade: document.querySelector('input[name="Prioridade"]:checked')?.value,
-        id_projeto: Number(campo_assoc.value),
-        data_finalizacao: campo_data.value || null,
+        id_projeto: Number(campo_assoc.value), // o select guarda texto; o banco espera numero
+        data_finalizacao: campo_data.value || null, // prazo opcional
         id_usuario: usuario.id // o servidor confere a permissao do perfil
     };
 
-    const resultado = await criarDemanda(demanda);
+    const resultado = await criarDemanda(demanda); // POST /demandas
 
     // Cadastrou: avisa e abre a listagem, onde a demanda nova aparece
     if (resultado) {

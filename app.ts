@@ -26,27 +26,32 @@ app.use(express.static('pages'))
 // Log no terminal de cada chamada da API (arquivos de tela nao entram aqui,
 // porque o express.static ja respondeu antes). Mostra quem fez, o que fez e o resultado.
 app.use((req: Request, res: Response, next) => {
-    const inicio = Date.now()
-    const corpo = req.body || {}
+    const inicio = Date.now() // hora em que o pedido chegou, para medir quanto demorou
+    const corpo = req.body || {} // dados enviados pela tela (vazio em GET)
+    // Guarda uma copia do que a rota respondeu, para o log mostrar a mensagem de erro
     let resposta: any
     const jsonOriginal = res.json.bind(res)
     res.json = (dados: any) => { resposta = dados; return jsonOriginal(dados) }
 
+    // "finish" dispara quando a resposta terminou de ser enviada
     res.on("finish", () => {
-        const hora = new Date().toLocaleTimeString("pt-BR")
+        const hora = new Date().toLocaleTimeString("pt-BR") // ex.: 21:53:08
         const usuario = req.usuario?.nome ?? corpo.email ?? "-"
+        // Linha base: hora, metodo, endereco, codigo da resposta, tempo e usuario
         let linha = `[${hora}] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${Date.now() - inicio} ms) usuario=${usuario}`
+        // Em pedidos que alteram dados, acrescenta o que foi enviado
         if (req.method !== "GET") {
             if (corpo.titulo) linha += ` titulo="${corpo.titulo}"`
             if (corpo.id_projeto) linha += ` projeto=${corpo.id_projeto}`
             if (corpo.status) linha += ` status=${corpo.status}`
             if (corpo.texto) linha += ` comentario="${corpo.texto}"`
-            const aviso = resposta?.mensagem ?? resposta?.erro
+            const aviso = resposta?.mensagem ?? resposta?.erro // mensagem devolvida pela rota
             if (aviso) linha += ` | ${aviso}`
         }
+        // Erro (400 ou mais) sai como erro no terminal; o resto, como log normal
         (res.statusCode >= 400 ? console.error : console.log)(linha)
     })
-    next()
+    next() // segue para a rota que atende o pedido
 })
 
 // Liga as rotas da tela de Detalhes da Demanda
@@ -83,18 +88,22 @@ async function iniciarServidor() {
     // O servidor abre mesmo sem banco: as telas carregam e as rotas que
     // consultam o Oracle respondem com erro ate a conexao existir.
     // O Oracle da PUC so e alcancado de dentro da VPN.
+    // Abre o servidor na porta (3000 no computador; o Render define a dele)
     app.listen(PORT, () => {
         console.log(`Servidor ativo na porta ${PORT}`);
     });
+    // Ctrl+C (SIGINT) ou desligamento (SIGTERM) fecham o pool antes de sair
     process.on("SIGINT", encerrarServidor);
     process.on("SIGTERM", encerrarServidor);
 
     try {
-        await initPool();
+        await initPool(); // cria o pool de conexoes com o Oracle
+        // Abre e fecha uma conexao so para testar se o banco responde
         const teste = await getConn();
         await teste.close();
         console.log("Conectado ao banco Oracle.");
     } catch (erro) {
+        // Sem banco: fecha o pool, avisa no terminal e o servidor continua de pe
         await closePool();
         console.error("Banco Oracle indisponivel (fora da VPN da PUC?):", (erro as Error).message);
     }
