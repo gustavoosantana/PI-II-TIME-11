@@ -1,4 +1,5 @@
 -- Autor: José Gabriel Bedani
+-- Gabriel Lopes Londe Rodrigues
 -- Script do banco Oracle: apaga as tabelas antigas, cria tudo de novo e
 -- insere os dados de exemplo. Pode ser executado varias vezes (F5 no SQL Developer).
 
